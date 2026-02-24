@@ -35,36 +35,59 @@ class SettingsDialogs {
 
   static void privacyPolicy(BuildContext context) {
     const String _privacyPolicyContent = '''
-This Privacy Policy governs the manner in which our application collects, uses, maintains, and discloses information collected from users (each, a "User") of the app.
+Privacy Policy – Frip Trading
 
----
+Frip Trading is an application for selling packaging bags. We respect your privacy and protect your personal data in accordance with Belgian law, GDPR, and Apple App Store requirements.
 
-1. Information Collection
-We may collect personal information such as name, email, phone number, and address to process orders, provide customer support, and improve the overall user experience.
+1. Data We Collect
 
-2. Use of Information
-The collected information is primarily used to process your orders, improve our services, and deliver relevant promotions and offers.
+We may collect the following data:
 
-3. Information Sharing
-Your personal data will only be shared if required by law or when necessary to provide our services. We never sell your information to third parties.
+• Name
+• Phone number
+• Email address (if provided)
+• Delivery address
+• Order information
 
-4. Information Protection
-We use industry-standard security measures, including encryption and security protocols, to ensure the protection and integrity of your data.
+This data is only collected when you provide it.
 
-5. User Rights
-You have the right to access, correct, or delete your personal data. You may exercise these rights upon request.
+2. How We Use Data
 
-6. Cookies
-Our app or associated website uses cookies to enhance and personalize your experience. You can manage or disable cookies in your browser settings if you prefer.
+We use your data only to:
 
-7. Children's Privacy
-Our services are not directed to children under 13, and we do not knowingly collect data from them.
+• Process and deliver orders
+• Contact you regarding your order
+• Provide support
+• Improve the app
 
-8. Changes to This Policy
-We may update our privacy policy from time to time. The latest updates will always be posted on this page, and we encourage you to review it periodically.
+We do not use your data for advertising without your consent.
 
-9. Contact Us
-For any questions regarding this Privacy Policy, you can reach us at: support@yourapp.com
+3. Data Sharing
+
+We do not sell or rent your personal data.
+
+We only share data with:
+
+• Delivery services
+• When required by law
+
+4. Data Protection
+
+We take appropriate measures to protect your data.
+
+5. Your Rights
+
+Under GDPR, you have the right to:
+
+• Access your data
+• Correct your data
+• Request deletion
+
+Contact us to exercise these rights.
+
+6. Contact
+
+Email: abdulkarim@friptrading.com
 ''';
     Lang lang = Lang.of(context);
     showDialog(
@@ -91,12 +114,93 @@ For any questions regarding this Privacy Policy, you can reach us at: support@yo
   }
 
   static void termsAndConditions(BuildContext context) {
+    const String _termsContent = '''
+Terms and Conditions – Frip Trading
+
+Please read these Terms and Conditions carefully before using the Frip Trading app. By using the app, you agree to these terms.
+
+---
+
+1. App Description
+
+Frip Trading is an application that allows users to browse and purchase packaging bags and request delivery.
+
+---
+
+2. App Usage
+
+You agree to:
+
+• Provide accurate information
+• Use the app legally
+• Not misuse or attempt to hack the app
+• Not use the app for illegal activities
+
+We reserve the right to suspend accounts that violate these terms.
+
+---
+
+3. Orders and Payment
+
+• By placing an order, you agree to purchase at the displayed price
+• You must provide correct delivery information
+• We may cancel orders in certain cases (such as product unavailability)
+
+---
+
+4. Delivery
+
+• Orders will be delivered to the provided address
+• Frip Trading is not responsible for delays caused by incorrect address
+• Delivery time may vary depending on location
+
+---
+
+5. Pricing
+
+• Prices are displayed داخل التطبيق
+• We reserve the right to change prices at any time
+• Confirmed orders will not be affected
+
+---
+
+6. Liability
+
+We aim to provide reliable service but do not guarantee uninterrupted or error-free operation.
+
+---
+
+7. Privacy
+
+Your use of the app is also governed by our Privacy Policy.
+
+---
+
+8. Changes
+
+We may update these terms at any time. Continued use means acceptance of changes.
+
+---
+
+9. Contact
+
+Email: abdulkarim@friptrading.com
+''';
     Lang lang = Lang.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(lang.termsAndConditions),
-        content: const Text('This is the terms and conditions dialog.'),
+        content: SizedBox(
+          height: MediaQuery.of(context).size.height * 0.6,
+          width: double.infinity,
+          child: SingleChildScrollView(
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: const Text(_termsContent),
+            ),
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),

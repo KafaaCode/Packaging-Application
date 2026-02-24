@@ -1,7 +1,7 @@
 #!/bin/sh
 # This is a generated file; do not edit or check into version control.
-export "FLUTTER_ROOT=/Users/essasabbagh/fvm/versions/3.24.5"
-export "FLUTTER_APPLICATION_PATH=/Users/essasabbagh/Desktop/hamza/Packaging-Application"
+export "FLUTTER_ROOT=C:\dev\flutter"
+export "FLUTTER_APPLICATION_PATH=C:\Users\DELL\Desktop\newfrip trad\Packaging-Application"
 export "COCOAPODS_PARALLEL_CODE_SIGN=true"
 export "FLUTTER_BUILD_DIR=build"
 export "FLUTTER_BUILD_NAME=1.0.5"
