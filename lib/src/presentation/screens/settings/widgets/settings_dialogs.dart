@@ -34,8 +34,8 @@ class SettingsDialogs {
   }
 
   static void privacyPolicy(BuildContext context) {
-    const String _privacyPolicyContent = '''
-Privacy Policy – Frip Trading
+    const String privacyPolicyContent = '''
+This Privacy Policy governs the manner in which our application collects, uses, maintains, and discloses information collected from users (each, a "User") of the app.
 
 Frip Trading is an application for selling packaging bags. We respect your privacy and protect your personal data in accordance with Belgian law, GDPR, and Apple App Store requirements.
 
@@ -97,10 +97,10 @@ Email: abdulkarim@friptrading.com
         content: SizedBox(
           height: MediaQuery.of(context).size.height * 0.6,
           width: double.infinity,
-          child: SingleChildScrollView(
+          child: const SingleChildScrollView(
             child: Directionality(
                 textDirection: TextDirection.ltr,
-                child: Text(_privacyPolicyContent)),
+                child: Text(privacyPolicyContent)),
           ),
         ),
         actions: [
