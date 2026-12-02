@@ -1,0 +1,13 @@
+{
+  "login": "Connexion", "logout": "Déconnexion", "email": "E-mail", "password": "Mot de passe", "sign_up": "S'inscrire", "register": "S'inscrire",
+  "welcome": "Bienvenue", "welcome_to_frip": "Bienvenue chez Frip Trading", "lets_get_started": "Commençons", "search": "Rechercher",
+  "nav_home": "Accueil", "nav_orders": "Commandes", "nav_cart": "Panier", "nav_support": "Support", "nav_profile": "Profil", "nav_messages": "Messages",
+  "product_categories": "Catégories de produits", "add_to_cart": "Ajouter au panier", "my_orders": "Mes commandes", "details_order": "Détails",
+  "pay": "Payer", "checkout": "Paiement", "confirm_order": "Confirmer la commande", "sub_total": "Sous-total", "tax": "TVA", "insurance": "Assurance", "grand_total": "Total",
+  "technical_support": "Support technique", "send": "Envoyer", "save": "Enregistrer", "cancel": "Annuler", "edit": "Modifier", "edit_profile": "Modifier le profil",
+  "change_password": "Changer le mot de passe", "select_language": "Choisir la langue", "dark_mode": "Mode sombre", "about_us": "À propos",
+  "privacy_policy": "Politique de confidentialité", "terms_conditions": "Conditions générales", "delete_account": "Supprimer le compte",
+  "status_pending": "En attente", "status_processing": "En cours", "status_delivered": "Livrée", "status_completed": "Terminée", "status_cancelled": "Annulée",
+  "retry": "Réessayer", "see_all": "Voir tout", "quantity": "Quantité", "min_order_notice": "La commande minimale pour ce produit est : {}", "cart_empty": "Votre panier est vide",
+  "company_name": "Nom de l'entreprise", "full_name": "Nom complet", "required": "Obligatoire"
+}
