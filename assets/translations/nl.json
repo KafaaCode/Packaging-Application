@@ -1,0 +1,13 @@
+{
+  "login": "Inloggen", "logout": "Uitloggen", "email": "E-mail", "password": "Wachtwoord", "sign_up": "Registreren", "register": "Registreren",
+  "welcome": "Welkom", "welcome_to_frip": "Welkom bij Frip Trading", "lets_get_started": "Aan de slag", "search": "Zoeken",
+  "nav_home": "Home", "nav_orders": "Bestellingen", "nav_cart": "Winkelmand", "nav_support": "Support", "nav_profile": "Profiel", "nav_messages": "Berichten",
+  "product_categories": "Productcategorieën", "add_to_cart": "In winkelmand", "my_orders": "Mijn bestellingen", "details_order": "Details",
+  "pay": "Betalen", "checkout": "Afrekenen", "confirm_order": "Bestelling bevestigen", "sub_total": "Subtotaal", "tax": "Btw", "insurance": "Verzekering", "grand_total": "Totaal",
+  "technical_support": "Technische support", "send": "Verzenden", "save": "Opslaan", "cancel": "Annuleren", "edit": "Bewerken", "edit_profile": "Profiel bewerken",
+  "change_password": "Wachtwoord wijzigen", "select_language": "Taal kiezen", "dark_mode": "Donkere modus", "about_us": "Over ons",
+  "privacy_policy": "Privacybeleid", "terms_conditions": "Algemene voorwaarden", "delete_account": "Account verwijderen",
+  "status_pending": "In behandeling", "status_processing": "Wordt verwerkt", "status_delivered": "Geleverd", "status_completed": "Voltooid", "status_cancelled": "Geannuleerd",
+  "retry": "Opnieuw", "see_all": "Alles bekijken", "quantity": "Aantal", "min_order_notice": "De minimale bestelling voor dit product is: {}", "cart_empty": "Je winkelmand is leeg",
+  "company_name": "Bedrijfsnaam", "full_name": "Volledige naam", "required": "Verplicht"
+}
