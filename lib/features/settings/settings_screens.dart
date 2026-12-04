@@ -13,7 +13,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
 import 'package:dio/dio.dart';
 
-const _languages = {'en': 'English', 'ar': 'العربية', 'nl': 'Nederlands', 'fr': 'Français', 'tr': 'Türkçe'};
+const _languages = {'en': 'English', 'ar': 'العربية', 'nl': 'Nederlands', 'fr': 'Français', 'de': 'Deutsch', 'tr': 'Türkçe'};
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key, this.admin = false});

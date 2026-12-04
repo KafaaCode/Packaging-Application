@@ -15,9 +15,9 @@ import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
 import 'admin_home.dart';
 
-const _langs = ['en', 'ar', 'nl', 'fr', 'tr'];
+const _langs = ['en', 'ar', 'nl', 'fr', 'de', 'tr'];
 
-/// One text field with a language switcher (en/ar/nl/fr/tr) for translatable values.
+/// One text field with a language switcher (en/ar/nl/fr/de/tr) for translatable values.
 class TranslatedFields {
   TranslatedFields([Map<String, String> initial = const {}]) {
     for (final l in _langs) {
@@ -147,7 +147,6 @@ class _AdminFormScreenState extends ConsumerState<AdminFormScreen> {
             _fill(_name, c.nameTr);
             _fill(_desc, c.descTr);
             _price.text = c.startingPrice?.toString() ?? '';
-            _minQty.text = '${c.minOrder}';
             _imageUrl = c.image;
           case 'products':
             final p = Product.fromJson(d);
@@ -182,7 +181,7 @@ class _AdminFormScreenState extends ConsumerState<AdminFormScreen> {
       final map = <String, dynamic>{'name': _name.values, 'is_active': 1};
       switch (type) {
         case 'categories':
-          map.addAll({'description': _desc.values, 'min_order_quantity': _minQty.text, if (_price.text.isNotEmpty) 'starting_price': _price.text});
+          map.addAll({'description': _desc.values, if (_price.text.isNotEmpty) 'starting_price': _price.text});
         case 'products':
           map.addAll({
             'short_title': _short.values, 'description': _desc.values, 'price': _price.text, 'discount_percent': _discount.text.trim().isEmpty ? null : _discount.text.trim(), 'min_order_quantity': _minQty.text,
@@ -243,7 +242,7 @@ class _AdminFormScreenState extends ConsumerState<AdminFormScreen> {
                     ),
                   ],
                   if (type == 'categories' || type == 'products') ...[
-                    AppTextField(controller: _minQty, hint: type == 'categories' ? 'request_number'.tr() : 'min_order_qty'.tr(), keyboard: TextInputType.number, error: _errors['min_order_quantity']),
+                    if (type == 'products') AppTextField(controller: _minQty, hint: 'min_order_qty'.tr(), keyboard: TextInputType.number, error: _errors['min_order_quantity']),
                     AppTextField(controller: _price, hint: 'price'.tr(), keyboard: const TextInputType.numberWithOptions(decimal: true), error: _errors['price'] ?? _errors['starting_price']),
                     if (type == 'products') AppTextField(controller: _discount, hint: 'discount_percent'.tr(), icon: Icons.local_offer_outlined, keyboard: const TextInputType.numberWithOptions(decimal: true), error: _errors['discount_percent']),
                   ],

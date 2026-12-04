@@ -34,13 +34,12 @@ class AppUser {
 
 class Category {
   Category({
-    required this.id, required this.name, this.description, this.image, this.minOrder = 1, this.startingPrice,
+    required this.id, required this.name, this.description, this.image, this.startingPrice,
     this.nameTr = const {}, this.descTr = const {}, this.isActive = true,
   });
   final int id;
   final String name;
   final String? description, image;
-  final int minOrder;
   final double? startingPrice;
   final Map<String, String> nameTr, descTr;
   final bool isActive;
@@ -50,7 +49,6 @@ class Category {
         name: j['name']?.toString() ?? '',
         description: j['description']?.toString(),
         image: j['image'],
-        minOrder: _i(j['min_order_quantity']),
         startingPrice: j['starting_price'] == null ? null : _d(j['starting_price']),
         nameTr: _tr(j['name_translations']),
         descTr: _tr(j['description_translations']),

@@ -14,7 +14,7 @@ Future<void> main() async {
 
   runApp(
     EasyLocalization(
-      supportedLocales: const [Locale('en'), Locale('ar'), Locale('nl'), Locale('fr'), Locale('tr')],
+      supportedLocales: const [Locale('en'), Locale('ar'), Locale('nl'), Locale('fr'), Locale('de'), Locale('tr')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
       startLocale: const Locale('en'),

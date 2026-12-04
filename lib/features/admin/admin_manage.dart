@@ -76,7 +76,7 @@ class _AdminManageScreenState extends ConsumerState<AdminManageScreen> {
 
   String _subtitle(Map<String, dynamic> j) => switch (widget.type) {
         'products' => '${money(j['price'] ?? 0)} · ${j['category']?['name'] ?? ''}',
-        'categories' => '${'min_order'.tr()}: ${j['min_order_quantity']} · ${j['products_count'] ?? 0} ${'products'.tr()}',
+        'categories' => '${j['products_count'] ?? 0} ${'products'.tr()}',
         _ => '',
       };
 }
