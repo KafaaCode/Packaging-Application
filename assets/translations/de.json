@@ -182,5 +182,11 @@
   "logout_confirm": "Möchten Sie sich wirklich abmelden?",
   "sort_by": "Sortieren nach",
   "filter_status": "Nach Status filtern",
-  "order_cancelled_note": "Diese Bestellung wurde storniert"
+  "order_cancelled_note": "Diese Bestellung wurde storniert",
+  "download_my_data": "Meine Daten herunterladen",
+  "copy_json": "Kopieren",
+  "data_copied": "Kopiert",
+  "confirm_with_password": "Mit Passwort bestätigen",
+  "company_info": "Impressum",
+  "close": "Schließen"
 }

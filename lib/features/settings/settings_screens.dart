@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -21,9 +23,49 @@ class SettingsScreen extends ConsumerWidget {
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     if (!await confirmDialog(context, 'delete_account_confirm'.tr(), title: 'delete_account'.tr(), icon: Icons.delete_forever_outlined)) return;
+    if (!context.mounted) return;
+    final password = await _askPassword(context);
+    if (password == null || password.isEmpty) return;
     try {
-      await ref.read(apiClientProvider).call((d) => d.delete('/profile'));
+      await ref.read(apiClientProvider).call((d) => d.delete('/profile', data: {'password': password}));
       await ref.read(authProvider.notifier).forceLogout();
+    } catch (e) {
+      if (context.mounted) showSnack(context, errorText(e), error: true);
+    }
+  }
+
+  Future<String?> _askPassword(BuildContext context) {
+    final ctrl = TextEditingController();
+    return showDialog<String>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text('confirm_with_password'.tr()),
+        content: TextField(controller: ctrl, obscureText: true, autofocus: true, decoration: InputDecoration(labelText: 'current_password'.tr())),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text('cancel'.tr())),
+          TextButton(onPressed: () => Navigator.pop(c, ctrl.text), child: Text('confirm'.tr())),
+        ],
+      ),
+    );
+  }
+
+  /// GDPR export: fetches everything the server holds about the user and offers it for copying (JSON).
+  Future<void> _export(BuildContext context, WidgetRef ref) async {
+    try {
+      final data = await ref.read(apiClientProvider).call((d) => d.get('/profile/export'));
+      final text = const JsonEncoder.withIndent('  ').convert(data);
+      if (!context.mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text('download_my_data'.tr()),
+          content: SizedBox(width: double.maxFinite, height: 320, child: SingleChildScrollView(child: SelectableText(text, style: const TextStyle(fontSize: 12, fontFamily: 'monospace')))),
+          actions: [
+            TextButton(onPressed: () async { await Clipboard.setData(ClipboardData(text: text)); if (c.mounted) showSnack(c, 'data_copied'.tr()); }, child: Text('copy_json'.tr())),
+            TextButton(onPressed: () => Navigator.pop(c), child: Text('close'.tr())),
+          ],
+        ),
+      );
     } catch (e) {
       if (context.mounted) showSnack(context, errorText(e), error: true);
     }
@@ -146,8 +188,10 @@ class SettingsScreen extends ConsumerWidget {
           tile(Icons.info_outline_rounded, 'about_us'.tr(), onTap: () => context.push('/page/about')),
           tile(Icons.privacy_tip_outlined, 'privacy_policy'.tr(), onTap: () => context.push('/page/privacy')),
           tile(Icons.description_outlined, 'terms_conditions'.tr(), onTap: () => context.push('/page/terms')),
+          tile(Icons.business_outlined, 'company_info'.tr(), onTap: () => context.push('/page/impressum')),
         ]),
         group('', [
+          if (!admin) tile(Icons.download_outlined, 'download_my_data'.tr(), onTap: () => _export(context, ref)),
           if (!admin) tile(Icons.delete_forever_outlined, 'delete_account'.tr(), color: AppColors.danger, onTap: () => _delete(context, ref)),
           tile(Icons.logout_rounded, 'logout'.tr(), color: AppColors.danger, onTap: () async {
             final ok = await confirmDialog(context, 'logout_confirm'.tr(), title: 'logout_title'.tr(), confirmLabel: 'logout'.tr(), icon: Icons.logout_rounded);

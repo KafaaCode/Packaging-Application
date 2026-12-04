@@ -182,5 +182,11 @@
   "logout_confirm": "Voulez-vous vraiment vous déconnecter ?",
   "sort_by": "Trier par",
   "filter_status": "Filtrer par statut",
-  "order_cancelled_note": "Cette commande a été annulée"
+  "order_cancelled_note": "Cette commande a été annulée",
+  "download_my_data": "Télécharger mes données",
+  "copy_json": "Copier",
+  "data_copied": "Copié",
+  "confirm_with_password": "Confirmez avec votre mot de passe",
+  "company_info": "Informations légales",
+  "close": "Fermer"
 }

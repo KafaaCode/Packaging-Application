@@ -182,5 +182,11 @@
   "logout_confirm": "Weet u zeker dat u wilt uitloggen?",
   "sort_by": "Sorteren op",
   "filter_status": "Filteren op status",
-  "order_cancelled_note": "Deze bestelling is geannuleerd"
+  "order_cancelled_note": "Deze bestelling is geannuleerd",
+  "download_my_data": "Mijn gegevens downloaden",
+  "copy_json": "Kopiëren",
+  "data_copied": "Gekopieerd",
+  "confirm_with_password": "Bevestig met uw wachtwoord",
+  "company_info": "Bedrijfsgegevens",
+  "close": "Sluiten"
 }
